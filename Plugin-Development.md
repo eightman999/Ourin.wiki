@@ -84,4 +84,10 @@ Script: \0こんにちは。\e
 
 Windows 向けネイティブ DLL では `request` などの関数名の大文字・小文字を一致させます。`loadu` または `load`、`request`、`unload` の一般的な構成のほか、初期化を必要としない `request` のみの構成もあります。プロトコルや DLL インターフェースの詳細は [UKADOC の仕様リポジトリ](https://github.com/ukatech/ukadoc-spec) を参照してください。
 
+### Windows 版 PLUGIN の専用 DB
+
+設定で許可した名前の SQLite 3 データベースを 1 つ使えます。既存ファイルの取り込みは行いません。仮想名には半角英数字で始まる英数字・`_`・`-` の 1〜64 文字と `.db` を使います。大文字と小文字は区別しません。DLL と同じ仮想フォルダに置き、ジャーナル方式を `DELETE` にしてください。
+
+保存するには `unload` または `multi_unload` で、ジャーナルを削除して DB を閉じ、成功を返す必要があります。DB とジャーナルの合計は 4 MiB 以下です。破損した保存データ、書き込みの失敗、正常に終了しなかった場合は前回の保存を維持します。依存 DLL、Shared Value、.NET との併用はできません。
+
 [ホーム](/eightman999/Ourin/wiki/Home) ・ [Windows DLL の設定と制限](/eightman999/Ourin/wiki/Windows-DLL)
