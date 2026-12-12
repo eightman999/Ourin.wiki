@@ -1,0 +1,87 @@
+# SAORI と PLUGIN の開発・動作確認
+
+栞から処理を呼び出して結果を受け取るなら **SAORI**、ゴーストの起動やメニュー選択などのイベントを受け取るなら **PLUGIN** を使います。会話そのものを生成する栞（SHIORI）の追加方法は [ゴーストの導入と起動](/eightman999/Ourin/wiki/Getting-Started) にあります。
+
+以下は 2026年12月13日時点の開発版向けです。Windows DLL の試験には専用ヘルパーを同梱したビルドが必要です。作業用のゴーストで試し、配布された原本や既存のセーブは変更しないでください。
+
+## SAORI を内蔵 YAYA から呼ぶ
+
+例として、文字列を置換できる SSU を使います。入手済みの信頼できる `ssu.dll` を使う場合の手順です。
+
+1. 作業用ゴーストの `ghost/master/` に `ssu.dll` を置きます。下の例では YAYA の設定ファイルと同じ階層です。
+2. 設定の「Windows DLL」で用途を「SAORI」にし、その `ssu.dll` を選んで許可します。栞は内蔵 YAYA を使います。
+3. 作業用の `yaya.txt` が読み込む辞書に、試験用の関数を追加します。既存のイベント名と重複しないようにしてください。
+
+```text
+OnProbeReplace
+{
+    FUNCTIONEX('./ssu', 'replace', '桜と鈴', 'と', 'の')
+}
+```
+
+4. Ourin を再起動し、試験用ゴーストの会話などから `OnProbeReplace` を呼び出します。関数の戻り値は「桜の鈴」です。定義しただけではイベントは発生しません。
+
+自作する場合は、まず `GET Version SAORI/1.0` で文字コードを確かめ、次に `EXECUTE SAORI/1.0` を試します。内蔵 YAYA の `FUNCTIONEX` は、Windows SAORI が通知した文字コードを使います。明示的な文字コード指定があればそちらを確認してください。
+
+次は、試験用の SAORI に引数を 1 個渡す要求と応答の例です。通信の各行は CRLF で区切り、ヘッダーの後に空行を入れます。
+
+```text
+EXECUTE SAORI/1.0
+Charset: UTF-8
+Argument0: test
+
+```
+
+```text
+SAORI/1.0 200 OK
+Charset: UTF-8
+Result: echoed
+
+```
+
+返り値は `Result`、複数の追加値には `Value0`、`Value1` などを使います。Windows 栞の内部で別の DLL を直接読み込む場合は、呼び出す側の [依存 DLL 設定](/eightman999/Ourin/wiki/Windows-DLL) も確認してください。
+
+## PLUGIN のメニューを作る
+
+ここでは自作の `example.dll` がすでに `PLUGIN/2.0` の要求に応答できると仮定します。以下の設定例だけで DLL が生成されることはありません。
+
+1. [DevTools](/eightman999/Ourin/wiki/DevTools) の「基本設定」でデータフォルダを確認します。テスト用の `plugin/example/` に `example.dll`、`descript.txt`、`message.japanese.txt` をまとめます。
+2. `descript.txt` に表示名、DLL のファイル名、ほかの拡張と重ならない ID、メニュー項目の ID を指定します。
+
+```text
+Charset,UTF-8
+name,Example Menu
+filename,example.dll
+id,ourin-example-menu
+menu,show_greeting
+```
+
+3. `message.japanese.txt` に日本語環境での表示名を設定します。`menu.` の後ろは上の項目 ID と揃えます。
+
+```text
+menu.title,あいさつ
+menu.show_greeting,あいさつを表示
+```
+
+4. 設定の「Windows DLL」で「プラグイン（PLUGIN）」を選び、`example.dll` を許可します。Ourin を再起動してゴーストを表示し、メニューバーの Ourin から「プラグイン(P)」→「あいさつを表示」を選びます。
+5. DLL 側で `GET PLUGIN/2.0` の `ID: OnMenuExec` と `Reference5: show_greeting` を確認します。次の応答を返すと、桜スクリプトであいさつを表示できます。
+
+```text
+PLUGIN/2.0 200 OK
+Charset: UTF-8
+Script: \0こんにちは。\e
+
+```
+
+### 表示されないとき
+
+| 症状 | 確認すること |
+| --- | --- |
+| メニューがない | 導入先、`filename`、プラグイン ID、`menu` と表示名の対応を確認します。 |
+| 名前は出るが選べない | 説明情報だけが認識されている場合があります。DLL の許可、ファイル更新後の再許可、初期化の成否を確認します。 |
+| 選択できるが発話しない | イベント ID とメニュー項目 ID が合うか、応答に `Script` があるかを確認します。`Value` だけの応答はデータとして扱われます。 |
+| 起動時だけ動かない | `OnGhostBoot` と `OnMenuExec` を区別して処理し、終了時の通知 `OnGhostExit` も確認します。 |
+
+Windows 向けネイティブ DLL では `request` などの関数名の大文字・小文字を一致させます。`loadu` または `load`、`request`、`unload` の一般的な構成のほか、初期化を必要としない `request` のみの構成もあります。プロトコルや DLL インターフェースの詳細は [UKADOC の仕様リポジトリ](https://github.com/ukatech/ukadoc-spec) を参照してください。
+
+[ホーム](/eightman999/Ourin/wiki/Home) ・ [Windows DLL の設定と制限](/eightman999/Ourin/wiki/Windows-DLL)
