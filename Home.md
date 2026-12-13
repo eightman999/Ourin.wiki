@@ -11,7 +11,7 @@ Ourin は、Mac のデスクトップで「ゴースト」と呼ばれるキャ�
 | 版 | できること |
 | --- | --- |
 | [0.2.0 Public Beta 1](https://github.com/eightman999/Ourin/releases/tag/v0.2.0-beta.1)（ビルド 23） | macOS 13 以降の Apple Silicon・Intel Mac 向けです。内蔵の栞や、別配布の macOS 用栞を使えます。 |
-| 2026年12月13日時点の開発版 | 専用ヘルパーを同梱したビルドで、個別に許可した Windows DLL を Wine なしで試せます。 |
+| 2026年12月13日時点の開発版 | SSP 2.9.47 に合わせた起動時のゴースト選択、詳細設定、通信結果の通知を使えます。専用ヘルパーを同梱したビルドでは、個別に許可した Windows DLL を Wine なしで試せます。 |
 
 **公開ベータ版には、開発版の「Windows DLL」設定はありません。** アプリの版は Ourin メニューの「About Ourin」で確認できます。
 

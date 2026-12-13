@@ -29,6 +29,18 @@ open ./Ourin.app --args --ghost m4n64KPs99B4GodmLythlw==
 
 起動中の相手を SSTP で指定するには `ReceiverGhostUUID` を使います。`EXECUTE` の `GetGhostUUIDList` は `GetGhostNameList` と同じ順で、インストール済みのゴーストの UUID を返します。大文字と小文字、末尾の `==` も含めて写してください。UUID のみを指定し、該当する相手が起動していなければ `404` が返ります。UUID を指定しても、DLL の実行許可は変わりません。
 
+## 通信結果を調べる（SSP 2.9.47 対応の開発版）
+
+自作ゴーストで公式サイトを 1 回取得し、本文をファイルに保存せずに応答を確認する例です。
+
+```text
+\![execute,http-get,https://furinlab.com/ourin/,--async=check,--info,--http3,--nofile]
+```
+
+`OnExecuteHTTPInfo` は転送を試みたときに 1 回だけ届きます。`Reference0` は上の例では `check` です。証明書の通知があればその後に届き、続いて `OnExecuteHTTPComplete` または `OnExecuteHTTPFailure` が届きます。重複などで実際に通信しなかった場合は情報通知がありません。`--async` の値を `On` で始めても情報通知の名前は変わりません。
+
+RSS なら `OnExecuteRSS_Info`、iCal なら `OnExecuteICal_Info`、WebSocket の接続時なら `OnExecuteWebSocket_Info` です。取得できない項目は省略します。`--http3` は HTTPS で HTTP/3 を候補に加えます。最終的な選択は macOS と相手の対応により変わります。通信内容を報告するときは URL の秘密情報、本文、Cookie を取り除いてください。
+
 ## シェルだけを PNG に書き出す
 
 開発版の `--offline-dump` は、ゴーストのフォルダからシェルを読み、サーフェスごとの外接矩形で PNG を作ります。アプリの窓も栞も起動しません。公開版 0.2.0 Public Beta 1 には含まれません。
