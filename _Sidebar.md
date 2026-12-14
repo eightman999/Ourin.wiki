@@ -3,6 +3,7 @@
 - [ホーム](/eightman999/Ourin/wiki/Home)
 - [ゴーストの導入と起動](/eightman999/Ourin/wiki/Getting-Started)
 - [Windows DLL（開発版）](/eightman999/Ourin/wiki/Windows-DLL)
+- [偽春菜の取り込み（開発版）](/eightman999/Ourin/wiki/Nise-Haruna)
 - [DevTools](/eightman999/Ourin/wiki/DevTools)
 - [SAORI・PLUGIN 開発](/eightman999/Ourin/wiki/Plugin-Development)
 

@@ -19,6 +19,7 @@ Ourin は、Mac のデスクトップで「ゴースト」と呼ばれるキャ�
 
 - **ゴーストを追加したい、会話が始まらない** → [ゴーストの導入と栞の選び方](/eightman999/Ourin/wiki/Getting-Started)
 - **Windows 専用の機能を試したい** → [Windows DLL の許可・更新・解除](/eightman999/Ourin/wiki/Windows-DLL)
+- **偽春菜の配布物を動かしたい** → [偽春菜を取り込んで動かす](/eightman999/Ourin/wiki/Nise-Haruna)
 - **導入したファイルの場所を知りたい** → [DevTools の使い方](/eightman999/Ourin/wiki/DevTools)
 - **拡張を作りたい、反応しない原因を調べたい** → [SAORI と PLUGIN の開発・動作確認](/eightman999/Ourin/wiki/Plugin-Development)
 
